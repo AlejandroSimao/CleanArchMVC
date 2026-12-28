@@ -1,24 +1,50 @@
-# Clean Architecture
+# CleanArchMVC
 
-### Solution Structure
+Product and category catalog built with ASP.NET Core MVC to practice Clean Architecture, CQRS and domain-driven design. This is a study project.
 
-The final solution was divided into five main projects, each with well-defined responsibilities:
-1. Domain: Defines the application's entities and business rules.
-2. Application: Contains the application logic and use cases.
-3. Infrastructure: Responsible for implementing technical details, such as data persistence and external services.
-4. IoC (Inversion of Control): Dependency injection settings.
-5. Presentation: The presentation layer, implemented in ASP .NET Core MVC, where the user interface and presentation logic are managed.
+## What it does
 
-### Main Concepts Learned
-* Clean Architecture: We learned to organize the code so that each layer of the application is independent, facilitating maintenance and scalability.
-* Domain Driven Design (DDD): The use of DDD to structure code around domain concepts was explored, increasing project clarity and cohesion.
-* SOLID Principles and Design Patterns: We implement SOLID principles and patterns like Repository and CQRS, which help keep code modular and testable.
-* Entity Framework Core (EF Core): Configuration and use of EF Core for database management, including the use of Migrations.
-* Dependency Injection: Practical application of inversion of control to decouple dependencies between application modules.
+- Create, list, edit and delete products and categories
+- Sign-up and login with ASP.NET Core Identity
+- Product deletion restricted to the `Admin` role
 
-### Future Steps
-* Refinement and Expansion: Continue refining the application, implementing new features while maintaining adherence to Clean Architecture principles.
-* Automated Tests: Implement automated tests to ensure code robustness and facilitate regression detection.
-* Performance Improvements: Analyze and optimize critical points of the application, especially in the infrastructure and data access layer.
-* Exploration of New Technologies: Keep up to date with new versions and improvements of the .NET platform and incorporate them into the application as necessary.
+## Structure
 
+| Project | Responsibility |
+| --- | --- |
+| `CleanArchMVC.Domain` | Entities, validation rules and repository interfaces |
+| `CleanArchMVC.Application` | DTOs, services, and MediatR commands, queries and handlers |
+| `CleanArchMVC.Infra.Data` | EF Core context, migrations, repositories and Identity |
+| `CleanArchMVC.Infra.IoC` | Dependency injection setup |
+| `CleanArchMVC.WebUI` | MVC controllers and views |
+| `CleanArchMvc.Domain.Tests` | Unit tests for the domain entities |
+
+Products go through CQRS: `ProductService` sends commands and queries with MediatR, and each one has its own handler.
+
+## Stack
+
+.NET 5, ASP.NET Core MVC, EF Core 5, SQL Server, MediatR, AutoMapper, xUnit, FluentAssertions
+
+## Running locally
+
+You need the .NET 5 SDK, the `dotnet-ef` tool and a SQL Server instance.
+
+1. Set `DefaultConnection` in `CleanArchMVC.WebUI/appsettings.json`. The default uses Windows authentication on `localhost`, so no password is stored in the repository.
+2. Create the database:
+
+   ```bash
+   dotnet ef database update --project CleanArchMVC.Infra.Data --startup-project CleanArchMVC.WebUI
+   ```
+
+3. Start the application:
+
+   ```bash
+   dotnet run --project CleanArchMVC.WebUI
+   ```
+
+Run the tests with `dotnet test`.
+
+## Next steps
+
+- Upgrade from .NET 5, which is out of support, to a current LTS version
+- Add tests for the application layer
